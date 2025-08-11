@@ -1,0 +1,297 @@
+---
+// Hero.astro - Main hero section with glassmorphism effect
+---
+
+<section id="hero" class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text fade-in-up">
+        <h1 class="hero-title">
+          Hi, I'm <span class="gradient-text">Sebastian Blamey</span>
+        </h1>
+        <p class="hero-subtitle">
+          Full Stack Developer passionate about creating scalable web applications
+          and robust backend systems with modern technologies.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z" fill="currentColor"/>
+            </svg>
+            View My Work
+          </a>
+          <a href="#contact" class="btn btn-secondary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z" fill="currentColor"/>
+            </svg>
+            Get in Touch
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual float">
+        <div class="glass-card">
+          <div class="code-preview">
+            <div class="code-header">
+              <div class="code-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="code-title">portfolio.ts</span>
+            </div>
+            <div class="code-content">
+              <div class="code-line">
+                <span class="code-keyword">const</span>
+                <span class="code-variable">developer</span>
+                <span class="code-operator">=</span> {'{'}
+              </div>
+              <div class="code-line indent">
+                <span class="code-property">name:</span>
+                <span class="code-string">'Sebastian Blamey'</span>,
+              </div>
+              <div class="code-line indent">
+                <span class="code-property">role:</span>
+                <span class="code-string">'Full Stack Developer'</span>,
+              </div>
+              <div class="code-line indent">
+                <span class="code-property">skills:</span> [
+              </div>
+              <div class="code-line indent-2">
+                <span class="code-string">'React'</span>,
+                <span class="code-string">'NestJS'</span>,
+              </div>
+              <div class="code-line indent-2">
+                <span class="code-string">'Docker'</span>,
+                <span class="code-string">'PostgreSQL'</span>
+              </div>
+              <div class="code-line indent">],</div>
+              <div class="code-line indent">
+                <span class="code-property">passion:</span>
+                <span class="code-string">'Building amazing apps'</span>
+              </div>
+              <div class="code-line">{'};'}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating elements for visual appeal -->
+  <div class="floating-elements">
+    <div class="floating-element element-1"></div>
+    <div class="floating-element element-2"></div>
+    <div class="floating-element element-3"></div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    z-index: 2;
+    position: relative;
+  }
+
+  .hero-text {
+    max-width: 600px;
+  }
+
+  .hero-title {
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #c0caf5 0%, #a9b1d6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #7aa2f7 0%, #bb9af7 50%, #f7768e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    box-shadow: var(--glass-shadow);
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .code-preview {
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .code-dots {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .dot.red { background: #f7768e; }
+  .dot.yellow { background: #e0af68; }
+  .dot.green { background: #9ece6a; }
+
+  .code-title {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+  }
+
+  .code-line {
+    margin-bottom: 0.25rem;
+  }
+
+  .indent { padding-left: 1rem; }
+  .indent-2 { padding-left: 2rem; }
+
+  .code-keyword { color: #bb9af7; }
+  .code-variable { color: #9ece6a; }
+  .code-operator { color: #bb9af7; }
+  .code-property { color: #7dcfff; }
+  .code-string { color: #e0af68; }
+
+  /* Floating elements */
+  .floating-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .floating-element {
+    position: absolute;
+    background: linear-gradient(135deg, rgba(122, 162, 247, 0.2) 0%, rgba(125, 207, 255, 0.2) 100%);
+    border-radius: 50%;
+    filter: blur(1px);
+  }
+
+  .element-1 {
+    width: 100px;
+    height: 100px;
+    top: 20%;
+    right: 10%;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .element-2 {
+    width: 60px;
+    height: 60px;
+    top: 60%;
+    left: 10%;
+    animation: float 4s ease-in-out infinite reverse;
+  }
+
+  .element-3 {
+    width: 80px;
+    height: 80px;
+    top: 80%;
+    right: 20%;
+    animation: float 5s ease-in-out infinite;
+    animation-delay: -2s;
+  }
+
+  /* Responsive */
+  @media (max-width: 968px) {
+    .hero-content {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      text-align: center;
+    }
+
+    .glass-card {
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      min-height: 90vh;
+      padding: 2rem 0;
+    }
+
+    .hero-buttons {
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 1rem 1.5rem;
+    }
+
+    .floating-element {
+      opacity: 0.5;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-subtitle {
+      font-size: 1.1rem;
+    }
+
+    .hero-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .btn {
+      width: 100%;
+      max-width: 250px;
+      justify-content: center;
+    }
+  }
+</style>
